@@ -155,8 +155,9 @@ MPESA_PASSKEY = os.getenv("MPESA_PASSKEY", "")
 MPESA_CALLBACK_URL = os.getenv("MPESA_CALLBACK_URL", "")
 
 # Africa's Talking
-AT_USERNAME = os.getenv("AT_USERNAME", "sandbox")
-AT_API_KEY = os.getenv("AT_API_KEY", "")
+# .strip(): a stray space or line break pasted with the key makes Africa's Talking answer 401
+AT_USERNAME = os.getenv("AT_USERNAME", "sandbox").strip()
+AT_API_KEY = os.getenv("AT_API_KEY", "").strip()
 
 # The fixed test code only ever works in local development
 OTP_DEV_CODE = os.getenv("OTP_DEV_CODE", "") if DEBUG else ""

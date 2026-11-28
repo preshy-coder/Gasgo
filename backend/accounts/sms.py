@@ -44,8 +44,8 @@ def send_sms(phone, message):
         logger.exception("SMS to %s failed", phone)
         return False
 
-    # statusCode 101 means "sent"
-    if not recipients or recipients[0].get("statusCode") != 101:
+    # Africa's Talking: 100 = Processed, 101 = Sent, 102 = Queued (all mean it was accepted)
+    if not recipients or recipients[0].get("statusCode") not in (100, 101, 102):
         logger.error("SMS to %s rejected: %s", phone, recipients)
         return False
     logger.info("SMS to %s accepted by Africa's Talking: %s", phone, recipients[0])
